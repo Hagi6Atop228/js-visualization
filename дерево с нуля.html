@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Моё дерево с нуля</title>
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+  <style>
+    body { margin: 0; }
+    #tree-container 
+    { 
+        width: 100vw; 
+        height: 100vh; 
+    }
+  </style>
+</head>
+<body>
+  <div id="tree-container"></div>
+  <script>
+    var container = document.getElementById('tree-container'); // получаем элемент контейнера
+    var myChart = echarts.init(container); // Инициализируем экземпляр Echarts
+    var treeData = {
+  name: "Корень",  // <-- можно переименовать
+  children: [
+
+    // ==================== Узел 1 ====================
+    {
+      name: "1",
+      children: [
+        {
+          name: "1.1",
+          children: [
+            { name: "1.1.1" }, 
+            { name: "1.1.2" }, 
+            { name: "1.1.3" },
+            { name: "1.1.4" }, 
+            { name: "1.1.5" }, 
+            { name: "1.1.6" },
+            { name: "1.1.7" }, 
+            { name: "1.1.8" }, 
+            { name: "1.1.9" },
+            { name: "1.1.10" }, 
+            { name: "1.1.11" }
+          ]
+        },
+        {
+          name: "1.2",
+          children: [
+            { name: "1.2.1" }, { name: "1.2.2" }, { name: "1.2.3" },
+            { name: "1.2.4" }, { name: "1.2.5" }, { name: "1.2.6" },
+            { name: "1.2.7" }
+          ]
+        },
+        {
+          name: "1.3",
+          children: [
+            { name: "1.3.1" }, { name: "1.3.2" }, { name: "1.3.3" },
+            { name: "1.3.4" }, { name: "1.3.5" }
+          ]
+        },
+        {
+          name: "1.4",
+          children: [
+            { name: "1.4.1" }, { name: "1.4.2" }, { name: "1.4.3" },
+            { name: "1.4.4" }, { name: "1.4.5" }, { name: "1.4.6" }
+          ]
+        },
+        {
+          name: "1.5",
+          children: [
+            { name: "1.5.1" }, { name: "1.5.2" }, { name: "1.5.3" },
+            { name: "1.5.4" }, { name: "1.5.5" }
+          ]
+        },
+        {
+          name: "1.6",
+          children: [
+            { name: "1.6.1" }, { name: "1.6.2" }, { name: "1.6.3" }
+          ]
+        }
+      ]
+    },
+
+    // ==================== Узел 2 ====================
+    {
+      name: "2",
+      children: [
+        {
+          name: "2.1",
+          children: [
+            { name: "2.1.1" },  // лист
+            { name: "2.1.2" },  // лист
+            { name: "2.1.3" },  // лист
+            {
+              name: "2.1.4",
+              children: [
+                { name: "2.1.4.1" }, { name: "2.1.4.2" }, { name: "2.1.4.3" },
+                { name: "2.1.4.4" }, { name: "2.1.4.5" }, { name: "2.1.4.6" },
+                { name: "2.1.4.7" }
+              ]
+            },
+            { name: "2.1.5" }   // лист
+          ]
+        },
+        {
+          name: "2.2",
+          children: [
+            { name: "2.2.1" },  // лист
+            { name: "2.2.2" },  // лист
+            {
+              name: "2.2.3",
+              children: [
+                { name: "2.2.3.1" }, { name: "2.2.3.2" }, { name: "2.2.3.3" },
+                { name: "2.2.3.4" }, { name: "2.2.3.5" }, { name: "2.2.3.6" },
+                { name: "2.2.3.7" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+
+    // ==================== Узел 3 ====================
+    {
+      name: "3",
+      children: [
+        {
+          name: "3.1",
+          children: [
+            { name: "3.1.1" }
+          ]
+        }
+      ]
+    }
+
+  ]
+};
+
+var option = {
+  // Всплывающая подсказка
+  tooltip: {
+    trigger: 'item',        // показывать при наведении на элемент
+    triggerOn: 'mousemove'  // именно при движении мыши
+  },
+  // Серия данных — наше дерево
+  series: [{
+    type: 'tree',          // тип диаграммы
+    data: [treeData],      // наши данные (обязательно в массиве)
+
+    // Направление роста: слева направо (по умолчанию 'LR')
+    orient: 'LR',
+
+    // Компоновка и отступы
+    top: '2%',
+    left: '8%',
+    bottom: '2%',
+    right: '20%',
+
+    // Размер кружков-узлов
+    symbolSize: 7,
+
+    // Стиль линий
+    edgeShape: 'polyline',      // прямые линии с изломами
+    edgeForkPosition: '100%',    // точка излома
+    lineStyle: {
+      width: 2,
+      color: '#ccc'             // цвет линий можно задать свой
+    },
+
+    // Глубина, на которую сразу раскрыто дерево
+    initialTreeDepth: 3,
+
+    // Подписи для внутренних узлов (не листьев)
+    label: {
+      position: 'left',
+      verticalAlign: 'middle',
+      align: 'right',
+      backgroundColor: '#fff',  // белая подложка
+      padding: [2, 4],
+      fontSize: 12
+    },
+
+    // Подписи для листьев
+    leaves: {
+      label: {
+        position: 'right',
+        verticalAlign: 'middle',
+        align: 'left',
+        fontSize: 12
+      }
+    },
+
+    // Поведение при наведении
+    emphasis: {
+      focus: 'descendant'  // подсвечивать потомков
+    },
+
+    // Разрешить сворачивание/разворачивание узлов
+    expandAndCollapse: true,
+
+    // Анимация
+    animationDuration: 550,
+    animationDurationUpdate: 750
+  }]
+};
+
+myChart.setOption(option);
+
+window.addEventListener('resize', function() {
+  myChart.resize();
+});
+
+
+  </script>
+</body>
+</html>
