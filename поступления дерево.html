@@ -167,54 +167,42 @@
     // ---------- 3. НАСТРОЙКИ ДИАГРАММЫ ----------
     myChart.hideLoading();
 
-    myChart.setOption(
-        option = {
-  tooltip: {
-    trigger: 'item',
-    triggerOn: 'mousemove'
-  },
-  series: [
-    {
-      type: 'tree',
-      data: [treeData],
-      top: '10%',
-      left: '8%',
-      bottom: '22%',
-      right: '20%',
-      symbolSize: 7,
-      edgeShape: 'polyline',          // прямые линии с изломами
-      edgeForkPosition: '90%',        // компактное ветвление
-      initialTreeDepth: 2,            // изначально показываем до 3-го уровня
-      lineStyle: {
-        width: 2
+    myChart.setOption({
+      tooltip: {
+        trigger: 'item',
+        triggerOn: 'mousemove'
       },
-      label: {
-        backgroundColor: '#f9f9f9',     // белая подложка под текст
-        position: 'left',
-        verticalAlign: 'middle',
-        align: 'right',
-        fontSize: 10
-      },
-      leaves: {
-        label: {
-          position: 'right',
-          verticalAlign: 'middle',
-          align: 'left'
+      series: [
+        {
+          type: 'tree',
+          data: [treeData],
+          top: '1%',
+          left: '7%',
+          bottom: '1%',
+          right: '30%',
+          symbolSize: 9,
+          label: {
+            position: 'left',
+            verticalAlign: 'middle',
+            align: 'right',
+            fontSize: 10
+          },
+          leaves: {
+            label: {
+              position: 'right',
+              verticalAlign: 'middle',
+              align: 'left'
+            }
+          },
+          emphasis: {
+            focus: 'descendant'
+          },
+          expandAndCollapse: true,
+          animationDuration: 550,
+          animationDurationUpdate: 750
         }
-      },
-      emphasis: {
-        focus: 'descendant'
-      },
-      expandAndCollapse: true,
-      animationDuration: 550,
-      animationDurationUpdate: 750
-    }
-  ]
-}),
-
-
-// Применяем настройки к графику (myChart должен существовать)
-myChart.setOption(option);
+      ]
+    });
 
     // ---------- 4. АДАПТАЦИЯ ПРИ ИЗМЕНЕНИИ ОКНА ----------
     window.addEventListener('resize', function() {
